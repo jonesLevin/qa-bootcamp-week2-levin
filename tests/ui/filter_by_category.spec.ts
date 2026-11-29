@@ -1,77 +1,63 @@
+
 import { test, expect } from '@playwright/test';
+import { CategoryFilterPage } from '../../pages/CategoryFilterPage';
 
-const subcategories = [
-  'Hammer',
-  'Hand Saw',
-  'Wrench',
-  'Screwdriver',
-  'Pliers',
-  'Chisels',
-  'Measures',
-];
+let categoryPage: CategoryFilterPage;
 
-// Test runs before every test starts
 test.beforeEach(async ({ page }) => {
-  await page.goto('https://practicesoftwaretesting.com');
+  categoryPage = new CategoryFilterPage(page);
+  await categoryPage.navigate();
 });
 
-// Numbered page links. Since we have previous and next in the pagination we subtract 2
-async function countPages(page) {
-  const links = await page.locator('.pagination .page-link').count();
-  return links - 2;
-}
-
 test('checking Hand Tools also checks the 7 subcategories', async ({ page }) => {
-  await page.locator('[data-test="category-01M8HRF8F7NKY2WPR1S4P42HVE"]').check();
+  await categoryPage.selectHandTools();
 
-  await expect(page.getByLabel('Hand Tools', { exact: true })).toBeChecked();
+  await expect(categoryPage.handTools).toBeChecked();
 
-  for (const name of subcategories) {
-    await expect(page.getByLabel(name, { exact: true })).toBeChecked();
+  for (const name of categoryPage.subcategories) {
+    await expect(categoryPage.getSubcategory(name)).toBeChecked();
   }
 });
 
+test('Hand Tools filter reduces the product listing', async () => {
+  // Count pages in the unfiltered listing
+  const pagesBefore = await categoryPage.countPages();
 
-test('last page of Hand Tools is different from the last page of the full list', async ({
-  page,
-}) => {
-  // Go to the last page of the unfiltered list and remember its first product
-  let pages = await countPages(page);
-  await page.locator('.pagination .page-link').nth(pages).click();
-  const unfilteredFirst = await page.locator('[data-test="product-name"]').first().textContent();
+  // Apply Hand Tools filter
+  await categoryPage.selectHandTools();
 
-  // Start again and apply the filter
-  await page.goto('https://practicesoftwaretesting.com');
-  await expect(page.locator('[data-test="product-name"]').first()).toBeVisible();
-  const pagesBefore = await countPages(page);
-  await page.getByLabel('Hand Tools', { exact: true }).check();
-  await expect(page.locator('.pagination .page-link')).not.toHaveCount(pagesBefore + 2);
+  await expect(categoryPage.handTools).toBeChecked();
 
-  // Go to the last page of the filtered list
-  pages = await countPages(page);
-  await page.locator('.pagination .page-link').nth(pages).click();
+  // Count pages after filtering
+  const pagesAfter = await categoryPage.countPages();
 
-  // Products are shown and they are not the same as the unfiltered last page
-  const products = page.locator('[data-test="product-name"]');
-  await expect(products.first()).toBeVisible();
-  await expect(products.first()).not.toHaveText(unfilteredFirst!.trim());
+  // Filtering should reduce the number of pages
+  expect(pagesAfter).toBeLessThan(pagesBefore);
 
-  // The last page can have 1-9 items (9 per page)
-  const count = await products.count();
+  // Navigate to the last page of filtered results
+  await categoryPage.goToLastPage();
+
+  // Verify products are displayed
+  await expect(categoryPage.productNames.first()).toBeVisible();
+
+  // Verify last page contains 1–9 products
+  const count = await categoryPage.getProductCount();
+
   expect(count).toBeGreaterThan(0);
   expect(count).toBeLessThanOrEqual(9);
 });
 
-test('unticking Hand Tools clears the subcategories', async ({ page }) => {
-  const handTools = page.getByLabel('Hand Tools', { exact: true });
+test('unchecking Hand Tools clears all subcategories', async ({ page }) => {
+  await categoryPage.selectHandTools();
 
-  await handTools.check();
-  await expect(page.getByLabel('Hammer', { exact: true })).toBeChecked();
+  await expect(categoryPage.getSubcategory('Hammer')).toBeChecked();
 
-  await handTools.uncheck();
+  await categoryPage.unselectHandTools();
 
-  await expect(handTools).not.toBeChecked();
-  for (const name of subcategories) {
-    await expect(page.getByLabel(name, { exact: true })).not.toBeChecked();
+  await expect(categoryPage.handTools).not.toBeChecked();
+
+  // Verify that all subcategories are unchecked
+  for (const name of categoryPage.subcategories) {
+    await expect(categoryPage.getSubcategory(name)).not.toBeChecked();
   }
 });

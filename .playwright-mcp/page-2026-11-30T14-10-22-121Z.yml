@@ -1,0 +1,166 @@
+- generic [ref=f3e2]:
+  - generic [ref=f3e3]:
+    - text: View the
+    - link "Documentation" [ref=f3e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=f3e5]:
+    - generic [ref=f3e7]:
+      - generic [ref=f3e8]: Practice Black Box Testing & Bug Hunting
+      - button "Testing Guide" [ref=f3e9] [cursor=pointer]
+      - button "🐛 Bug Hunting" [ref=f3e10] [cursor=pointer]
+    - navigation [ref=f3e11]:
+      - generic [ref=f3e12]:
+        - link "Practice Software Testing - Toolshop" [ref=f3e13] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f3e32]:
+          - menubar "Main menu" [ref=f3e33]:
+            - menuitem [ref=f3e34]:
+              - link "Home" [ref=f3e35] [cursor=pointer]:
+                - /url: /
+            - menuitem [ref=f3e36]:
+              - button "Categories" [ref=f3e37] [cursor=pointer]
+            - menuitem [ref=f3e38]:
+              - link "Contact" [ref=f3e39] [cursor=pointer]:
+                - /url: /contact
+            - menuitem [ref=f3e40]:
+              - link "Sign in" [ref=f3e41] [cursor=pointer]:
+                - /url: /auth/login
+          - button "Select language" [ref=f3e43] [cursor=pointer]: EN
+  - generic [ref=f3e486]:
+    - generic [ref=f3e487]:
+      - figure "Photo by Jozsef Hocza on Unsplash." [ref=f3e489]:
+        - img "Hammer" [ref=f3e491]
+        - generic [ref=f3e492]:
+          - text: Photo by
+          - link "Jozsef Hocza" [ref=f3e493] [cursor=pointer]:
+            - /url: https://unsplash.com/@hocza
+          - text: "on"
+          - link "Unsplash" [ref=f3e494] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/D3nouOYbALc
+          - text: .
+      - generic [ref=f3e495]:
+        - heading "Hammer" [level=1] [ref=f3e496]
+        - paragraph [ref=f3e497]:
+          - generic "category" [ref=f3e498]: Hammer
+          - generic "brand" [ref=f3e499]: ForgeFlex Tools
+        - generic [ref=f3e500]: $12.58
+        - generic "A = most environmentally friendly, E = higher environmental impact" [ref=f3e502]:
+          - text: "CO₂:"
+          - generic [ref=f3e503]: A
+          - generic [ref=f3e504]: B
+          - generic [ref=f3e505]: C
+          - generic [ref=f3e506]: D
+          - generic [ref=f3e507]: E
+        - paragraph [ref=f3e508]: A dependable standard claw hammer suitable for driving and removing nails in everyday construction, carpentry, and home improvement projects. The 350g carbon steel head is drop-forged and heat-treated for maximum hardness, then fitted to a traditional wooden handle that provides natural shock absorption with each strike. Well-balanced weight distribution between the head and handle ensures accurate strikes with minimal wrist effort, reducing fatigue during repetitive nailing tasks. The polished face resists rust and provides a smooth surface that drives nails cleanly without leaving marks on finish materials. A gently curved claw provides reliable nail extraction leverage without excessive force. This versatile hammer belongs in every toolbox, from professional carpentry workshops to home garages and apartment maintenance kits.
+        - generic [ref=f3e509]:
+          - button "Decrease quantity" [ref=f3e510] [cursor=pointer]
+          - generic [ref=f3e514]: Quantity
+          - spinbutton "Quantity" [ref=f3e515]: "1"
+          - button "Increase quantity" [ref=f3e516] [cursor=pointer]
+        - generic [ref=f3e520]:
+          - button "Add to cart" [ref=f3e521] [cursor=pointer]
+          - button "Add to favourites" [ref=f3e525] [cursor=pointer]
+          - button "Compare" [ref=f3e529] [cursor=pointer]
+    - generic [ref=f3e534]:
+      - heading "Specifications" [level=3] [ref=f3e535]
+      - table [ref=f3e536]:
+        - rowgroup [ref=f3e537]:
+          - row [ref=f3e538]:
+            - cell "Handle Material" [ref=f3e539]
+            - cell "Wood" [ref=f3e540]
+          - row [ref=f3e541]:
+            - cell "Head Weight" [ref=f3e542]
+            - cell "350g" [ref=f3e543]
+          - row [ref=f3e544]:
+            - cell "Length" [ref=f3e545]
+            - cell "300mm" [ref=f3e546]
+          - row [ref=f3e547]:
+            - cell "Material" [ref=f3e548]
+            - cell "Carbon Steel" [ref=f3e549]
+          - row [ref=f3e550]:
+            - cell "Warranty" [ref=f3e551]
+            - cell "2years" [ref=f3e552]
+          - row [ref=f3e553]:
+            - cell "Weight" [ref=f3e554]
+            - cell "450g" [ref=f3e555]
+    - separator [ref=f3e556]
+    - generic [ref=f3e557]:
+      - heading "Related products" [level=2] [ref=f3e558]
+      - generic [ref=f3e560]:
+        - link [ref=f3e561] [cursor=pointer]:
+          - /url: /product/01M8PC3D9VZD4QJHQY1D1SWCDK
+          - img "Claw Hammer with Shock Reduction Grip" [ref=f3e563]
+          - generic [ref=f3e564]:
+            - heading "Claw Hammer with Shock Reduction Grip" [level=5] [ref=f3e565]
+            - link "More information" [ref=f3e566]:
+              - /url: "#"
+        - link [ref=f3e567] [cursor=pointer]:
+          - /url: /product/01M8PC3DAEW7ECGGET2YV7RC1X
+          - img "Thor Hammer" [ref=f3e569]
+          - generic [ref=f3e570]:
+            - heading "Thor Hammer" [level=5] [ref=f3e571]
+            - link "More information" [ref=f3e572]:
+              - /url: "#"
+        - link [ref=f3e573] [cursor=pointer]:
+          - /url: /product/01M8PC3DAHWXQGQXQWJPTY2SKD
+          - img "Sledgehammer" [ref=f3e575]
+          - generic [ref=f3e576]:
+            - heading "Sledgehammer" [level=5] [ref=f3e577]
+            - link "More information" [ref=f3e578]:
+              - /url: "#"
+        - link [ref=f3e579] [cursor=pointer]:
+          - /url: /product/01M8PC3DANES9FPTH282BSNHGS
+          - img "Claw Hammer with Fiberglass Handle" [ref=f3e581]
+          - generic [ref=f3e582]:
+            - heading "Claw Hammer with Fiberglass Handle" [level=5] [ref=f3e583]
+            - link "More information" [ref=f3e584]:
+              - /url: "#"
+        - link [ref=f3e585] [cursor=pointer]:
+          - /url: /product/01M8PC3DAT1H06B5BJ7FKBGQR1
+          - img "Court Hammer" [ref=f3e587]
+          - generic [ref=f3e588]:
+            - heading "Court Hammer" [level=5] [ref=f3e589]
+            - link "More information" [ref=f3e590]:
+              - /url: "#"
+        - link [ref=f3e591] [cursor=pointer]:
+          - /url: /product/01M8PC3DAA4Y70HJDX5CSMC3P0
+          - img "Claw Hammer" [ref=f3e593]
+          - generic [ref=f3e594]:
+            - heading "Claw Hammer" [level=5] [ref=f3e595]
+            - link "More information" [ref=f3e596]:
+              - /url: "#"
+  - contentinfo [ref=f3e165]:
+    - generic [ref=f3e167]:
+      - generic [ref=f3e168]: Learn & Explore
+      - generic [ref=f3e169]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=f3e171] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=f3e174]:
+            - generic [ref=f3e175]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=f3e177] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=f3e180]:
+            - generic [ref=f3e181]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=f3e183] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=f3e186]:
+            - generic [ref=f3e187]: GitHub
+            - text: Source code, issues and contributions
+    - generic [ref=f3e188]:
+      - generic [ref=f3e189]:
+        - text: This is a DEMO application, used for software testing training purpose. |
+        - link "Privacy Policy" [ref=f3e190] [cursor=pointer]:
+          - /url: /privacy
+        - text: "| Banner photo by"
+        - link "Barn Images" [ref=f3e191] [cursor=pointer]:
+          - /url: https://unsplash.com/@barnimages
+        - text: "on"
+        - link "Unsplash" [ref=f3e192] [cursor=pointer]:
+          - /url: https://unsplash.com/photos/t5YUoHW6zRo
+        - text: .
+      - generic [ref=f3e193]: v2.5 | Built 2026-11-26 | Angular 20.0.5
+  - button "Open chat" [ref=f3e195] [cursor=pointer]
+  - button "Show live shop activity" [ref=f3e199] [cursor=pointer]

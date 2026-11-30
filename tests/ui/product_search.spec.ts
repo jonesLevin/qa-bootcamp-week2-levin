@@ -1,7 +1,7 @@
 
 
 import { test, expect } from '@playwright/test';
-import { ProductSearchPage } from '../pages/ProductSearchPage';
+import { ProductSearchPage } from '../../pages/ProductSearchPage';
 
 test('shopper can search for a product by name', async ({ page }) => {
     const productSearchPage = new ProductSearchPage(page);

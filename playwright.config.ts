@@ -3,11 +3,11 @@ import "dotenv/config";
 
 export default defineConfig({
   testDir: "./tests",
-  reporter: "list",
+  reporter: "html",
   retries: process.env.CI ? 2 : 0,
   use: {
     baseURL: process.env.TOOLSHOP_URL ?? "https://practicesoftwaretesting.com",
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
   },
   projects: [
     {

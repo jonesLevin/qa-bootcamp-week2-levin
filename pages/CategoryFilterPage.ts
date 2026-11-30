@@ -23,7 +23,7 @@ export class CategoryFilterPage {
 
     this.handTools = page.getByLabel('Hand Tools');
     this.productNames = page.locator('[data-test="product-name"]');
-    this.paginationLinks = page.locator('.pagination .page-link');
+    this.paginationLinks = page.locator('ul.pagination li')
   }
 
   async navigate() {
@@ -48,14 +48,15 @@ export class CategoryFilterPage {
     return this.page.getByLabel(name);
   }
 
-  async countPages() {
+  async countPages(): Promise<number> {
     const links = await this.paginationLinks.count();
-    return links - 2;
+    return links - 2; // minus Previous and Next
   }
 
+
   async goToLastPage() {
-    const pages = await this.countPages();
-    await this.paginationLinks.nth(pages).click();
+    // const pages = await this.countPages();
+    await this.paginationLinks.nth(-2).click();
   }
 
   async getFirstProductName() {
